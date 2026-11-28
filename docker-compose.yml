@@ -1,0 +1,18 @@
+# Host networking, so Home Assistant is reachable on 127.0.0.1. The bot listens on no port.
+services:
+   home-bot:
+      build: .
+      image: home-bot
+      container_name: home-bot
+      restart: unless-stopped
+      network_mode: host
+      user: "${PUID:-1000}:${PGID:-1000}"
+      env_file: .env
+      volumes:
+         - ${SECRETS_PATH:-./secrets}:/run/secrets/home-bot:ro
+      read_only: true
+      cap_drop: [ALL]
+      security_opt: ["no-new-privileges:true"]
+      logging:
+         driver: json-file
+         options: { max-size: 10m, max-file: "3" }
