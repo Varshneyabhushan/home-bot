@@ -1,0 +1,29 @@
+{
+   "name": "home-bot",
+   "version": "0.1.0",
+   "private": true,
+   "main": "dist/index.js",
+   "scripts": {
+      "build": "rm -rf dist/ && tsc",
+      "start": "node dist/index.js",
+      "preview": "node dist/preview.js",
+      "test": "vitest run",
+      "typecheck": "tsc --noEmit -p tsconfig.test.json",
+      "format": "prettier --config prettierrc.json --write \"src/**/*.ts\" \"tests/**/*.ts\" \"*.json\"",
+      "format:check": "prettier --config prettierrc.json --check \"src/**/*.ts\" \"tests/**/*.ts\" \"*.json\"",
+      "prepare": "node prepare.js"
+   },
+   "dependencies": {
+      "discord.js": "^14.16.0",
+      "pino": "^9.0.0",
+      "zod": "^4.0.0"
+   },
+   "devDependencies": {
+      "@types/node": "^22.0.0",
+      "husky": "^9.0.0",
+      "lint-staged": "^16.0.0",
+      "prettier": "^3.3.0",
+      "typescript": "^5.6.0",
+      "vitest": "^3.0.0"
+   }
+}
