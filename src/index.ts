@@ -8,10 +8,23 @@ import { ChoiceService } from "./services/choice";
 import { CancelChoiceUseCase } from "./useCases/cancelChoice";
 import { ChooseOptionUseCase } from "./useCases/chooseOption";
 import { HandleMessageUseCase } from "./useCases/handleMessage";
+import { isNetworkError } from "./utils/networkErrors";
 
 async function main() {
    const config = loadConfig();
    const logger = pino({ level: config.logLevel });
+
+   // A network blip must not take the bot down: discord.js reconnects by itself, but an
+   // abandoned gateway socket can still throw (see isNetworkError). Anything else is a bug,
+   // so the process ends and Docker starts it again.
+   process.on("uncaughtException", (error) => {
+      if (isNetworkError(error)) {
+         logger.warn({ error }, "a dropped connection nobody was listening to; carrying on");
+         return;
+      }
+      logger.fatal({ error }, "crashed");
+      process.exit(1);
+   });
 
    const { url, token, entityIds } = config.homeAssistant;
    const homeAssistant = new HomeAssistantClient(url, token);
